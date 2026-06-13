@@ -2,7 +2,7 @@
 
 import Link from "next/link"
 import { useRouter } from "next/navigation"
-import { Wine, ShoppingCart, User, LogOut, ChevronDown, Package, MapPin } from "lucide-react"
+import { Wine, ShoppingCart, User, LogOut, ChevronDown, Package, MapPin, ShieldCheck } from "lucide-react"
 import { buttonVariants } from "@/components/ui/button"
 import {
   DropdownMenu,
@@ -17,6 +17,20 @@ import { useCart } from "@/lib/hooks/use-cart"
 import { cn } from "@/lib/utils"
 import { toast } from "sonner"
 import { handleApiError } from "@/lib/utils/errors"
+
+function AdminButton() {
+  return (
+    <Link
+      href="/admin"
+      className="flex items-center gap-1.5 rounded-full border border-primary/40 bg-primary/10 px-3 py-1.5 text-xs font-medium text-primary transition-colors hover:border-primary hover:bg-primary/20"
+      aria-label="Panel de administración"
+    >
+      <ShieldCheck className="h-3.5 w-3.5" />
+      <span className="hidden sm:inline">Panel Admin</span>
+      <span className="sm:hidden">Admin</span>
+    </Link>
+  )
+}
 
 function CartButton() {
   const { openCart } = useUIStore()
@@ -132,6 +146,14 @@ function AuthSection() {
   )
 }
 
+function AdminBadgeSlot() {
+  // El componente se renderiza solo si el usuario es admin.
+  // useAuth se evalúa client-side; durante SSR queda oculto (isAdmin = false).
+  const { isAdmin } = useAuth()
+  if (!isAdmin) return null
+  return <AdminButton />
+}
+
 export function Header() {
   return (
     <header className="sticky top-0 z-50 border-b border-border/60 bg-background/95 backdrop-blur-sm">
@@ -161,8 +183,9 @@ export function Header() {
           </Link>
         </nav>
 
-        {/* Right: cart + auth */}
-        <div className="flex items-center gap-3">
+        {/* Right: admin badge (si corresponde) + cart + auth */}
+        <div className="flex items-center gap-2 sm:gap-3">
+          <AdminBadgeSlot />
           <CartButton />
           <AuthSection />
         </div>
