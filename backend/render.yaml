@@ -15,7 +15,9 @@ services:
     plan: free
     region: oregon
     rootDir: backend
-    buildCommand: npm install && npm run build
+    # --include=dev fuerza a npm a instalar devDependencies incluso con
+    # NODE_ENV=production (typescript y @types se necesitan para compilar).
+    buildCommand: npm install --include=dev && npm run build
     startCommand: npm start
     healthCheckPath: /api/v1/health
     envVars:
