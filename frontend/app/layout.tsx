@@ -1,6 +1,5 @@
 import type { Metadata } from "next"
-import { Geist } from "next/font/google"
-import { Space_Grotesk } from "next/font/google"
+import { Geist, Space_Grotesk } from "next/font/google"
 import { Providers } from "@/components/providers"
 import "./globals.css"
 
@@ -31,6 +30,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       className={`${geist.variable} ${spaceGrotesk.variable} h-full antialiased`}
       suppressHydrationWarning
     >
+      <head>
+        {/* Cormorant Garamond — cargado como link estándar para evitar
+            el bug de Turbopack con next/font/google y múltiples pesos */}
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link
+          href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&display=swap"
+          rel="stylesheet"
+        />
+      </head>
       <body className="min-h-full flex flex-col bg-background text-foreground" suppressHydrationWarning>
         <Providers>{children}</Providers>
       </body>

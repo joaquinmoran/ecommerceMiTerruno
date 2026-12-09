@@ -10,6 +10,8 @@
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-space-grotesk);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-cormorant: 'Cormorant Garamond', Georgia, serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -45,82 +47,82 @@
   --radius-xl: calc(var(--radius) * 1.4);
 }
 
-/* ─── Mi Terruño — Minimal · Moderno · Oscuro violeta ───────────────
-   Fondo carbón con matiz violeta, superficies apenas elevadas y
-   violeta suave como único acento. Bordes hairline, mucho aire. */
+/* ─── Mi Terruño — Editorial · Oscuro · Violeta vibrante ────────────
+   Fondo carbón profundo, violeta intenso (#9B4DCA) como único acento.
+   Tipografía serif editorial (Cormorant) + sans (Montserrat/Geist). */
 :root {
-  /* Lienzo — carbón profundo con matiz violeta */
-  --background: oklch(0.15 0.012 295);
-  --foreground: oklch(0.93 0.005 300);
+  /* Lienzo — negro carbón puro */
+  --background: oklch(0.09 0.004 295);
+  --foreground: oklch(0.94 0.004 300);
 
-  /* Superficies — elevación sutil sobre el fondo */
-  --card: oklch(0.19 0.014 295);
-  --card-foreground: oklch(0.93 0.005 300);
-  --popover: oklch(0.21 0.015 295);
-  --popover-foreground: oklch(0.93 0.005 300);
+  /* Superficies — elevación sutil */
+  --card: oklch(0.12 0.006 295);
+  --card-foreground: oklch(0.94 0.004 300);
+  --popover: oklch(0.14 0.007 295);
+  --popover-foreground: oklch(0.94 0.004 300);
 
-  /* Primario — violeta suave, tenue, legible sobre oscuro */
-  --primary: oklch(0.74 0.085 295);
-  --primary-foreground: oklch(0.14 0.012 295);
+  /* Primario — violeta vibrante #9B4DCA */
+  --primary: oklch(0.52 0.20 300);
+  --primary-foreground: oklch(0.98 0 0);
 
-  /* Secundario — gris violáceo apagado */
-  --secondary: oklch(0.26 0.015 295);
-  --secondary-foreground: oklch(0.90 0.005 300);
+  /* Secundario — gris muy apagado */
+  --secondary: oklch(0.18 0.008 295);
+  --secondary-foreground: oklch(0.90 0.004 300);
 
-  /* Muted — neutros silenciosos */
-  --muted: oklch(0.245 0.015 295);
-  --muted-foreground: oklch(0.65 0.012 295);
+  /* Muted */
+  --muted: oklch(0.17 0.007 295);
+  --muted-foreground: oklch(0.58 0.010 295);
 
-  /* Accent — velo violeta para hovers */
-  --accent: oklch(0.27 0.022 295);
-  --accent-foreground: oklch(0.92 0.005 300);
+  /* Accent — velo para hovers */
+  --accent: oklch(0.20 0.012 295);
+  --accent-foreground: oklch(0.94 0.004 300);
 
   /* Utilidad */
   --destructive: oklch(0.62 0.21 27);
-  --border: oklch(0.29 0.015 295);
-  --input: oklch(0.235 0.015 295);
-  --ring: oklch(0.74 0.085 295);
-  --radius: 0.625rem;
+  --border: oklch(0.22 0.008 295);
+  --input: oklch(0.17 0.007 295);
+  --ring: oklch(0.52 0.20 300);
+  --radius: 0.25rem;
 
   /* Sidebar (admin) */
-  --sidebar: oklch(0.17 0.013 295);
-  --sidebar-foreground: oklch(0.92 0.005 300);
-  --sidebar-primary: oklch(0.74 0.085 295);
-  --sidebar-primary-foreground: oklch(0.14 0.012 295);
-  --sidebar-accent: oklch(0.26 0.015 295);
-  --sidebar-accent-foreground: oklch(0.90 0.005 300);
-  --sidebar-border: oklch(0.29 0.015 295);
-  --sidebar-ring: oklch(0.74 0.085 295);
+  --sidebar: oklch(0.11 0.005 295);
+  --sidebar-foreground: oklch(0.92 0.004 300);
+  --sidebar-primary: oklch(0.52 0.20 300);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.18 0.008 295);
+  --sidebar-accent-foreground: oklch(0.90 0.004 300);
+  --sidebar-border: oklch(0.22 0.008 295);
+  --sidebar-ring: oklch(0.52 0.20 300);
 }
 
 /* La app fuerza tema oscuro — .dark refleja los mismos valores */
 .dark {
-  --background: oklch(0.15 0.012 295);
-  --foreground: oklch(0.93 0.005 300);
-  --card: oklch(0.19 0.014 295);
-  --card-foreground: oklch(0.93 0.005 300);
-  --popover: oklch(0.21 0.015 295);
-  --popover-foreground: oklch(0.93 0.005 300);
-  --primary: oklch(0.74 0.085 295);
-  --primary-foreground: oklch(0.14 0.012 295);
-  --secondary: oklch(0.26 0.015 295);
-  --secondary-foreground: oklch(0.90 0.005 300);
-  --muted: oklch(0.245 0.015 295);
-  --muted-foreground: oklch(0.65 0.012 295);
-  --accent: oklch(0.27 0.022 295);
-  --accent-foreground: oklch(0.92 0.005 300);
+  --background: oklch(0.09 0.004 295);
+  --foreground: oklch(0.94 0.004 300);
+  --card: oklch(0.12 0.006 295);
+  --card-foreground: oklch(0.94 0.004 300);
+  --popover: oklch(0.14 0.007 295);
+  --popover-foreground: oklch(0.94 0.004 300);
+  --primary: oklch(0.52 0.20 300);
+  --primary-foreground: oklch(0.98 0 0);
+  --secondary: oklch(0.18 0.008 295);
+  --secondary-foreground: oklch(0.90 0.004 300);
+  --muted: oklch(0.17 0.007 295);
+  --muted-foreground: oklch(0.58 0.010 295);
+  --accent: oklch(0.20 0.012 295);
+  --accent-foreground: oklch(0.94 0.004 300);
   --destructive: oklch(0.62 0.21 27);
-  --border: oklch(0.29 0.015 295);
-  --input: oklch(0.235 0.015 295);
-  --ring: oklch(0.74 0.085 295);
-  --sidebar: oklch(0.17 0.013 295);
-  --sidebar-foreground: oklch(0.92 0.005 300);
-  --sidebar-primary: oklch(0.74 0.085 295);
-  --sidebar-primary-foreground: oklch(0.14 0.012 295);
-  --sidebar-accent: oklch(0.26 0.015 295);
-  --sidebar-accent-foreground: oklch(0.90 0.005 300);
-  --sidebar-border: oklch(0.29 0.015 295);
-  --sidebar-ring: oklch(0.74 0.085 295);
+  --border: oklch(0.22 0.008 295);
+  --input: oklch(0.17 0.007 295);
+  --ring: oklch(0.52 0.20 300);
+  --sidebar: oklch(0.11 0.005 295);
+  --sidebar-foreground: oklch(0.92 0.004 300);
+  --sidebar-primary: oklch(0.52 0.20 300);
+  --sidebar-primary-foreground: oklch(0.98 0 0);
+  --sidebar-accent: oklch(0.18 0.008 295);
+  --sidebar-accent-foreground: oklch(0.90 0.004 300);
+  --sidebar-border: oklch(0.22 0.008 295);
+  --sidebar-ring: oklch(0.52 0.20 300);
 }
 
 @layer base {
