@@ -48,7 +48,7 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="group relative flex flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:border-primary/50">
-      {/* Image — fondo blanco para que mix-blend-multiply funcione correctamente */}
+      {/* Image — fondo blanco + gradientes que fundiden los bordes en el fondo oscuro */}
       <Link href={`/products/${product.id}`} className="relative block aspect-[3/4] overflow-hidden bg-white">
         {hasImage ? (
           <Image
@@ -60,7 +60,6 @@ export function ProductCard({ product }: ProductCardProps) {
             onError={() => setImgError(true)}
           />
         ) : (
-          /* Placeholder con imagen genérica de vino */
           <Image
             src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80"
             alt="Vino Mi Terruño"
@@ -69,6 +68,12 @@ export function ProductCard({ product }: ProductCardProps) {
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
           />
         )}
+
+        {/* Gradientes que "queman" el fondo blanco hacia el color del card — simula transparencia */}
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/5 bg-gradient-to-t from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-x-0 top-0 h-1/5 bg-gradient-to-b from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-card to-transparent" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-1/5 bg-gradient-to-l from-card to-transparent" />
 
         {/* Hover overlay */}
         <div className="absolute inset-0 bg-gradient-to-t from-background/70 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
