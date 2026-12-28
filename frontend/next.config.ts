@@ -2,7 +2,16 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV !== "production";
 
+const PROD_API_URL = "https://ecommercemiterruno.onrender.com/api/v1";
+
 const nextConfig: NextConfig = {
+  // Inyectar la URL del backend según el entorno
+  env: {
+    NEXT_PUBLIC_API_URL: isDev
+      ? "http://localhost:3000/api/v1"
+      : PROD_API_URL,
+  },
+
   // Allow HMR WebSocket from local network IP (Next.js 16 blocks cross-origin dev requests by default)
   allowedDevOrigins: ["192.168.1.6"],
 
