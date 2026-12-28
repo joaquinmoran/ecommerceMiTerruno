@@ -48,29 +48,26 @@ export function ProductCard({ product }: ProductCardProps) {
 
   return (
     <article className="group relative flex flex-col overflow-hidden border border-border bg-card transition-all duration-300 hover:border-primary/50">
-      {/* Image */}
-      <Link href={`/products/${product.id}`} className="relative block aspect-[3/4] overflow-hidden bg-background">
+      {/* Image — fondo blanco para que mix-blend-multiply funcione correctamente */}
+      <Link href={`/products/${product.id}`} className="relative block aspect-[3/4] overflow-hidden bg-white">
         {hasImage ? (
           <Image
             src={product.primaryImageUrl!}
             alt={product.name}
             fill
-            className={cn(
-              "object-contain transition-transform duration-500 group-hover:scale-105",
-              /* remove white backgrounds by multiplying with the dark surface */
-              "mix-blend-multiply"
-            )}
+            className="object-contain transition-transform duration-500 group-hover:scale-105 mix-blend-multiply"
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
             onError={() => setImgError(true)}
           />
         ) : (
-          /* Placeholder elegante cuando no hay imagen */
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="flex flex-col items-center gap-3 opacity-20">
-              <div className="h-28 w-9 rounded-sm bg-foreground/30" />
-              <span className="text-[9px] uppercase tracking-widest text-foreground/50">Mi Terruño</span>
-            </div>
-          </div>
+          /* Placeholder con imagen genérica de vino */
+          <Image
+            src="https://images.unsplash.com/photo-1510812431401-41d2bd2722f3?w=400&q=80"
+            alt="Vino Mi Terruño"
+            fill
+            className="object-contain mix-blend-multiply transition-transform duration-500 group-hover:scale-105"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw"
+          />
         )}
 
         {/* Hover overlay */}
